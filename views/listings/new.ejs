@@ -1,0 +1,122 @@
+<% layout("listings/layouts/boilerplate") -%>
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0" style="border-radius: 12px;">
+        <div class="card-body p-4">
+          <h2 class="mb-4">
+            <i class="fas fa-plus-circle text-danger"></i> Create New Listing
+          </h2>
+          
+          <form method="POST" action="/listings/new" novalidate class="needs-validation">
+            <div class="mb-4">
+              <label for="title" class="form-label">
+                <i class="fas fa-heading"></i> Title
+              </label>
+              <input
+                type="text"
+                name="listing[title]"
+                id="title"
+                placeholder="e.g., Cozy Apartment in Downtown"
+                class="form-control"
+                required
+              />
+              <div class="valid-feedback">Title looks good!</div>
+              <div class="invalid-feedback">Please provide a title</div>
+            </div>
+
+            <div class="mb-4">
+              <label for="description" class="form-label">
+                <i class="fas fa-align-left"></i> Description
+              </label>
+              <textarea
+                name="listing[description]"
+                id="description"
+                placeholder="Describe your property, amenities, and what makes it special..."
+                class="form-control"
+                rows="5"
+                required
+              ></textarea>
+              <div class="invalid-feedback">Please enter a description</div>
+            </div>
+
+            <div class="mb-4">
+              <label for="image" class="form-label">
+                <i class="fas fa-image"></i> Image URL
+              </label>
+              <input
+                type="url"
+                name="listing[image]"
+                id="image"
+                placeholder="https://example.com/image.jpg"
+                class="form-control"
+              />
+              <small class="form-text text-muted">Enter a valid image URL (optional)</small>
+            </div>
+
+            <div class="row">
+              <div class="mb-4 col-md-6">
+                <label for="price" class="form-label">
+                  <i class="fas fa-rupee-sign"></i> Price per Night
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text">&#8360;</span>
+                  <input
+                    type="number"
+                    name="listing[price]"
+                    id="price"
+                    placeholder="1200"
+                    class="form-control"
+                    min="0"
+                    required
+                  />
+                </div>
+                <div class="invalid-feedback">Please enter a valid price</div>
+              </div>
+
+              <div class="mb-4 col-md-6">
+                <label for="country" class="form-label">
+                  <i class="fas fa-globe"></i> Country
+                </label>
+                <input
+                  type="text"
+                  name="listing[country]"
+                  id="country"
+                  placeholder="Pakistan"
+                  class="form-control"
+                  required
+                />
+                <div class="invalid-feedback">Please enter a country</div>
+              </div>
+            </div>
+            
+            <div class="mb-4">
+              <label for="location" class="form-label">
+                <i class="fas fa-map-marker-alt"></i> Location
+              </label>
+              <input
+                type="text"
+                name="listing[location]"
+                id="location"
+                placeholder="Karachi, Sindh"
+                class="form-control"
+                required
+              />
+              <div class="invalid-feedback">Please enter a location</div>
+            </div>
+
+            <div class="d-flex gap-3">
+              <button type="submit" class="btn add-btn">
+                <i class="fas fa-check"></i> Create Listing
+              </button>
+              <a href="/listings" class="btn btn-outline-secondary">
+                <i class="fas fa-times"></i> Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

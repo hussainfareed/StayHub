@@ -1,0 +1,47 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top shadow-sm">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold" href="/" style="text-decoration: none; pointer-events: auto;">
+      <i class="fa-brands fa-airbnb"></i>
+      <span class="brand-text">StayHub</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav me-auto">
+        <a class="nav-link" href="/">
+          <i class="fas fa-home"></i> Home
+        </a>
+        <a class="nav-link" href="/listings">
+          <i class="fas fa-list"></i> All Listings
+        </a>
+        <% if(currUser) { %>
+        <a class="nav-link btn-create-listing" href="/listings/new">
+          <i class="fas fa-plus-circle"></i> Create Listing
+        </a>
+        <% } %>
+      </div>
+      <div class="navbar-nav ms-auto">
+        <% if(!currUser) { %>
+        <a class="nav-link" href="/login">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+        <a class="nav-link btn-signup" href="/signup">
+          <i class="fas fa-user-plus"></i> Sign Up
+        </a>
+        <% } else { %>
+        <div class="dropdown">
+          <a class="nav-link dropdown-toggle user-menu" href="#" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-user-circle"></i> <%= currUser.username %>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="/listings/new"><i class="fas fa-plus"></i> Create Listing</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+          </ul>
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
